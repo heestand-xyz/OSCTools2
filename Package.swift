@@ -4,6 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "OSCTools2",
+    defaultLocalization: "en",
     platforms: [
         .iOS(.v17),
         .tvOS(.v17),
@@ -28,8 +29,8 @@ let package = Package(
                 "CocoaAsyncSocket",
                 .product(name: "Connectivity", package: "connectivity"),
                 "Logger"
-            ]
-        ),
+            ],
+            resources: [.process("Localizable.xcstrings")]),
         .testTarget(
             name: "OSCTools2Tests",
             dependencies: ["OSCTools2"]

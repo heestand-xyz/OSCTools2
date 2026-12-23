@@ -123,7 +123,7 @@ public struct OSCInfoView<Leading: View, Trailing: View>: View {
                     Button {
                         copyToClipboard(settings.clientAddress)
                     } label: {
-                        Text("Copy Client IP Address")
+                        Text("Copy Client IP Address", bundle: .module)
                     }
                 }
             Text(":" + String(describing: settings.clientPort))
@@ -133,7 +133,7 @@ public struct OSCInfoView<Leading: View, Trailing: View>: View {
                     Button {
                         copyToClipboard("\(settings.clientPort)")
                     } label: {
-                        Text("Copy Client Port")
+                        Text("Copy Client Port", bundle: .module)
                     }
                 }
         }
@@ -142,7 +142,7 @@ public struct OSCInfoView<Leading: View, Trailing: View>: View {
         HStack(spacing: 4) {
             Image(systemName: "radiowaves.left")
                 .foregroundColor(osc.recentOutput ? color : .gray)
-            Text("OSC")
+            Text(verbatim: "OSC")
                 .foregroundColor(osc.recentInput || osc.recentOutput ? color : .gray)
             Image(systemName: "radiowaves.right")
                 .foregroundColor(osc.recentInput ? color : .gray)
@@ -153,14 +153,14 @@ public struct OSCInfoView<Leading: View, Trailing: View>: View {
         HStack(spacing: 4) {
             Image(systemName: connection.wifi == true ? "wifi" : connection.cellular == true ? "antenna.radiowaves.left.and.right" : "wifi.slash")
                 .foregroundColor(connection.wifi == true || connection.cellular == true ? .primary : .gray)
-            Text(connection.currentIpAddress ?? "offline")
+            (connection.currentIpAddress.map { Text(verbatim: $0) } ?? Text("offline", bundle: .module))
                 .lineLimit(1)
                 .contextMenu {
                     if let ipAddress: String = connection.currentIpAddress {
                         Button {
                             copyToClipboard(ipAddress)
                         } label: {
-                            Text("Copy Server IP Address")
+                            Text("Copy Server IP Address", bundle: .module)
                         }
                     }
                 }
@@ -175,7 +175,7 @@ public struct OSCInfoView<Leading: View, Trailing: View>: View {
                     Button {
                         copyToClipboard("\(settings.serverPort)")
                     } label: {
-                        Text("Copy Server Port")
+                        Text("Copy Server Port", bundle: .module)
                     }
                 }
         }
